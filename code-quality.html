@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code quality report | Level Up LMS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 100%/1.6 "Space Grotesk", sans-serif;
+      color: #eff2e9;
+      background: #141614;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-image: linear-gradient(#ffffff0a 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    main { max-width: 64rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header, section { padding: clamp(1.25rem, 4vw, 2rem); }
+    section { margin-block: 1rem; background: #1c211b; border: 1px solid #414a3e; border-radius: 2rem; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.1rem; }
+    p, ul, ol { margin-block: 0.75rem 0; }
+    li + li { margin-block-start: 0.5rem; }
+    .summary, code { color: #ccff00; }
+    code { font-family: "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+    time { color: #bfc9b9; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Code quality report</h1>
+      <p>Level Up LMS &middot; <time datetime="2026-12-11">11 December 2026</time></p>
+      <p class="summary"><strong>0 lint errors and 0 lint warnings in the checks run.</strong></p>
+    </header>
+
+    <section aria-labelledby="lint">
+      <h2 id="lint">Lint findings</h2>
+      <ul>
+        <li><strong>JavaScript and React.</strong> ESLint 9.39.1 checked 18 files under <code>src/</code> and in <code>vite.config.js</code>. The run used the recommended JavaScript rules and selected React JSX and Hooks rules, including checks for missing keys, invalid DOM properties, and incomplete hook dependencies.</li>
+        <li><strong>Java.</strong> <code>javac --release 17 -Xlint:all</code> compiled all five backend source and test files without compiler lint warnings.</li>
+        <li><strong>Additional checks.</strong> esbuild parsed the frontend JavaScript, JSX, and stylesheet without diagnostics. A trailing-whitespace scan found no matches in <code>src/</code>, <code>backend/src/</code>, <code>vite.config.js</code>, or <code>index.html</code>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="checks">
+      <h2 id="checks">Build and test checks</h2>
+      <ul>
+        <li><code>npm test</code> passed all 6 frontend tests. Vite reported that WebSocket port 24678 was already in use.</li>
+        <li><code>npm run build</code> produced the frontend production bundle.</li>
+        <li><code>mvn -o -B -ntp test</code> passed both Spring Boot integration tests using H2.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="coverage">
+      <h2 id="coverage">Lint coverage</h2>
+      <p>The <code>quality_checker</code> subagent ran ESLint with an isolated configuration and temporary dependencies. Java checks used the Maven test classpath.</p>
+      <p>Stylesheet coverage was limited to parser and whitespace checks. HTML and SQL did not receive dedicated linting. Java coverage was limited to compiler lint rules.</p>
+    </section>
+  </main>
+</body>
+</html>

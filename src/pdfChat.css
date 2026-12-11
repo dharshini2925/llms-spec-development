@@ -1,0 +1,53 @@
+.pdf-chat {
+  position: fixed;
+  z-index: 20;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pdf-chat button { border: 0; cursor: pointer; }
+.pdf-chat :focus-visible { outline: 2px solid #ccff00; outline-offset: 3px; }
+.pdf-chat-toggle { box-shadow: 0 8px 24px #0008; }
+
+.pdf-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .75rem);
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6.5rem - env(safe-area-inset-bottom));
+  padding: clamp(1rem, 4vw, 1.5rem);
+  overflow: auto;
+  background-color: #161b14f2;
+  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+  background-size: 24px 24px;
+  backdrop-filter: blur(20px);
+  border: 1px solid #616c52;
+  border-radius: 2rem;
+  box-shadow: 0 12px 40px #0009;
+}
+
+.pdf-chat-panel[hidden] { display: none; }
+.pdf-chat-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.pdf-chat-heading h2 { margin: 0; font-size: 1.25rem; }
+.pdf-chat button.pdf-chat-close { width: 44px; height: 44px; flex: none; color: #f3f3ec; background: #31392a; border-radius: 2rem; font-size: 1.5rem; }
+.pdf-chat-intro { margin: .35rem 0 .85rem; color: #c4cbbd; font-size: .9rem; }
+.pdf-chat-log { min-height: 3.5rem; overflow-y: auto; overscroll-behavior: contain; padding: .35rem; }
+.pdf-chat-turn { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .5rem; }
+.pdf-chat-question, .pdf-chat-answer { margin: 0; border-radius: 2rem; padding: .75rem 1rem; overflow-wrap: anywhere; }
+.pdf-chat-question { align-self: end; margin-inline-start: auto; max-width: 90%; background: #3b4d1c; color: #f8ffeb; }
+.pdf-chat-answer { align-self: start; max-width: 95%; background: #252b23; color: #f3f3ec; }
+.pdf-chat-answer p { margin: 0; white-space: pre-wrap; }
+.pdf-chat-log strong, .pdf-chat-log small { display: block; color: #d4ef95; font: 600 .75rem 'JetBrains Mono', monospace; }
+.pdf-chat-log strong { margin-bottom: .35rem; }
+.pdf-chat-log small { margin-top: .55rem; }
+.pdf-chat-form { flex: none; }
+.pdf-chat-status, .pdf-chat-error { margin: .45rem 0; font-size: .85rem; }
+.pdf-chat-status { color: #d4ef95; min-height: 1.3em; }
+.pdf-chat-error { color: #ffd0ba; }
+.pdf-chat-form label { display: block; margin-bottom: .35rem; font-size: .9rem; font-weight: 700; }
+.pdf-chat-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.pdf-chat-controls input { min-width: 0; padding: .65rem .85rem; border: 1px solid #77856b; border-radius: 2rem; font: inherit; color: #f3f3ec; background: #101510; }
+.pdf-chat-controls .button { min-height: 44px; padding: 0 1rem; }
+.pdf-chat-controls [aria-disabled="true"] { opacity: .65; cursor: wait; }

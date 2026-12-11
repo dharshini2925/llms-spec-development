@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component review</title>
+  <style>body{font:16px/1.6 sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1b241b}article{border:1px solid #b7c4b4;border-radius:2rem;padding:1.5rem}h1,h2{line-height:1.2}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+  <h1>Component review</h1>
+  <article>
+    <h2>Help page — 10 December 2026</h2>
+    <p><strong>Scope:</strong> <code>src/Help.jsx</code>, navigation in <code>src/main.jsx</code>, styles in <code>src/styles.css</code>, and <code>src/Help.test.js</code>. Reviewed links, stated feature availability, responsive styles, keyboard access and rendering.</p>
+    <p><strong>Outcome:</strong> No actionable issues found in the reviewed changes.</p>
+    <p><strong>Checks:</strong> Production build passed. All three automated tests passed, including the Help page rendering and link test. The test run reported that Vite's WebSocket port 24678 was already in use; tests still completed.</p>
+    <p><strong>Not verified:</strong> Interactive browser navigation, visual layout at mobile and desktop widths, and screen-reader behavior were not tested. Contact and registration services remain unavailable, as stated on the page.</p>
+  </article>
+  <article>
+    <h2>Course stack selector — 10 December 2026</h2>
+    <p><strong>Scope:</strong> <code>src/Courses.jsx</code>, its integration in <code>src/main.jsx</code>, responsive styles in <code>src/styles.css</code>, and <code>src/Courses.test.js</code>. Reviewed stack membership, navigation, keyboard controls and course labels.</p>
+    <p><strong>Outcome:</strong> No actionable issues found in the reviewed changes. Course details and pricing are illustrative.</p>
+    <p><strong>Checks:</strong> Production build passed; all four tests passed, including stack membership and initial selector rendering. The test run reported an already occupied Vite WebSocket port.</p>
+    <p><strong>Not verified:</strong> Interactive switching, responsive appearance and screen-reader behavior in a browser. Registration and enrollment remain unavailable.</p>
+  </article>
+  <article>
+    <h2>Course navigation dropdown — 10 December 2026</h2>
+    <p><strong>Scope:</strong> <code>src/main.jsx</code>, <code>src/Courses.jsx</code>, <code>src/styles.css</code> and <code>src/Courses.test.js</code>. Reviewed menu state, stack selection, descriptions, keyboard controls and responsive styling.</p>
+    <p><strong>Outcome:</strong> No actionable issues found in the reviewed changes.</p>
+    <p><strong>Checks:</strong> Production build and all four automated tests passed. Tests cover rendered stack descriptions and course membership. The test runner reported an occupied Vite WebSocket port.</p>
+    <p><strong>Not verified:</strong> Hover, touch and keyboard interactions, menu placement and screen-reader behavior in a browser.</p>
+  </article>
+  <article>
+    <h2>Header course slider — 10 December 2026</h2>
+    <p><strong>Scope:</strong> <code>src/HeaderSlider.jsx</code>, course data in <code>src/Courses.jsx</code>, integration in <code>src/main.jsx</code>, <code>src/styles.css</code> and <code>src/HeaderSlider.test.js</code>. Reviewed slide details, navigation, wrapping, accessible labels and responsive styles.</p>
+    <p><strong>Outcome:</strong> No actionable issues found in the reviewed changes.</p>
+    <p><strong>Checks:</strong> Production build and all five tests passed. Slider tests cover initial content, control labels and four-slide navigation including wraparound. The test runner reported an occupied Vite WebSocket port.</p>
+    <p><strong>Not verified:</strong> Actual browser interaction, visual appearance at mobile and desktop widths, and screen-reader announcements.</p>
+  </article>
+  <article>
+    <h2>Nested course navigation — 10 December 2026</h2>
+    <p><strong>Scope:</strong> <code>src/CourseMenu.jsx</code>, <code>src/Courses.jsx</code>, integration in <code>src/main.jsx</code>, styles and related tests. Reviewed stack and course mapping, selection, responsive styling and keyboard controls. The existing header slider was retained.</p>
+    <p><strong>Outcome:</strong> No actionable issues found in the reviewed changes.</p>
+    <p><strong>Checks:</strong> Production build and all six tests passed. Tests cover menu contents, course mapping, selected description rendering and slider wrapping. The test run reported an occupied Vite WebSocket port.</p>
+    <p><strong>Not verified:</strong> Interactive mouse, touch and keyboard flows, screen-reader announcements and responsive appearance in a browser.</p>
+  </article>
+  <article>
+    <h2>Registration form and PostgreSQL integration</h2>
+    <p>Reviewed on 10 December 2026. The review covered <code>src/Registration.jsx</code>, navigation in <code>src/main.jsx</code>, related Help and styles, and the registration controller and schema under <code>backend/</code>.</p>
+    <p>The form and API require Location. The API uses a parameterized insert, and the schema update preserves existing registration rows. The application reads credentials from an ignored backend file.</p>
+    <p>The production build and all six frontend tests passed. The backend integration test passed, including rejection of blank Location. The running API returned HTTP 201, accepted the frontend origin, and saved the submitted location in PostgreSQL. The smoke-test row was removed afterward.</p>
+    <p>The registration specification itself contains a plaintext database credential. Replace it with a reference to the backend configuration and rotate the credential if the specification was shared.</p>
+    <p>Browser interaction and screen-reader behavior were not checked.</p>
+  </article>
+  <article>
+    <h2>Admissions dashboard — 10 December 2026</h2>
+    <p>Reviewed the footer route, dashboard charts, chart labels, highest-count highlighting, and the aggregate endpoint. The page requests fresh totals on entry. The endpoint returns only category labels and counts. Older registrations without a location still count toward their courses.</p>
+    <p>The production build, six frontend tests, and Spring Boot integration test passed. The integration test covered empty totals, aggregation after new registrations, and the absence of email addresses in the response. An HTTP check confirmed the updated route and PostgreSQL endpoint are live.</p>
+    <p>No actionable issues were found. The chart layout and screen-reader behavior were not checked in a browser.</p>
+  </article>
+  <article>
+    <h2>Sign-in, sign-up, and role dashboards — 11 December 2026</h2>
+    <p>Reviewed <code>src/Accounts.jsx</code>, <code>src/main.jsx</code>, account styles, Vite proxy configuration, and the Spring Boot account controller and schema.</p>
+    <p>Public sign-up accepts students. The server verifies session and role for each protected action, and faculty can place only their own students. The student dashboard exposes assignments for the student's courses and has no editing controls. Passwords use salted PBKDF2 hashes.</p>
+    <p>The production build, six frontend tests, and both Spring Boot integration tests passed. The account integration test covered role rejection, catalog and course changes, assignment visibility, and sign-out. The live Vite proxy served the PostgreSQL course catalog and returned HTTP 401 for an anonymous dashboard request.</p>
+    <p>Browser layout and keyboard interactions were not verified. The first administrator requires backend bootstrap configuration, and the local sign-in rate limit is shared by the process.</p>
+  </article>
+  <article>
+    <h2>Sign-up API routing — 11 December 2026</h2>
+    <p>Port 5173 was serving the SPA HTML for API requests because its Vite process predated the proxy configuration. Restarted the server and added response type handling in <code>src/Accounts.jsx</code> so an HTML response produces a recovery message.</p>
+    <p>The production build passed. The restarted port returned a JSON course catalog and a JSON validation error for an empty sign-up. No account was created by this check.</p>
+  </article>
+  <article><h2>Sign-up user types — 11 December 2026</h2><p>Reviewed <code>src/Accounts.jsx</code>. Public sign-up lists all user types and explains why Faculty and Admin are disabled. Student remains selectable, and the existing server authorization still applies. The production build passed and the local server is serving the updated component. Browser interaction was not tested.</p></article>
+  <article>
+    <h2>Sign-up requests for all roles — 11 December 2026</h2>
+    <p>Reviewed the sign-up form and admin request list in <code>src/Accounts.jsx</code>, the account controller, and the request table. The form offers Student, Faculty, and Admin. Only students activate on public submission. An administrator can approve or decline the remaining requests. Approval inserts the account and removes the request in one transaction, and the admin response excludes password hashes.</p>
+    <p>The production build and automated tests passed. Tests cover pending sign-in denial, role authorization, approval for both roles, duplicate requests, and decline. The live PostgreSQL-backed API accepted a Faculty request and listed it for the demo admin. The test request was declined afterward.</p>
+    <p>Browser layout and keyboard interaction were not checked. Administrators verify requesters manually before granting access.</p>
+  </article>
+  <article>
+    <h2>Code quality report &mdash; 11 December 2026</h2>
+    <p>Reviewed <code>code-quality.html</code> against the recorded lint, build, and test results. The report has semantic headings, labelled sections, and fluid styles. It distinguishes lint findings from test results and records gaps in lint coverage.</p>
+    <p>Document structure, section labels, and the local HTTP response passed checks. No actionable issues were found in the report. Browser layout and screen-reader behavior were not verified.</p>
+  </article>
+  <article>
+    <h2>PDF chatbot &mdash; 11 December 2026</h2>
+    <p>Reviewed <code>src/PdfChat.jsx</code>, <code>src/pdfChat.css</code>, the Spring Boot chat endpoint, and the MCP service. The chat renders answers as text from the indexed PDF, includes page numbers, preserves the draft-price qualification, and keeps optional model credentials on Spring Boot.</p>
+    <p>Chrome checks passed at 320, 768, and 1440 CSS pixels. They covered keyboard opening and closing, focus restoration, empty input, the loading state, error feedback, and retry with the same question. Live HTTP checks covered a cited answer, an unsupported question, invalid input, and service downtime. The production build, Java integration tests, and Node tests passed.</p>
+    <p>Hosted model calls and screen-reader behavior were not verified. Local passage ranking uses keyword matching, so rephrasing can be necessary.</p>
+  </article>
+  <article>
+    <h2>PDF chatbot multi-part questions and follow-ups &mdash; 11 December 2026</h2>
+    <p>Reviewed <code>src/PdfChat.jsx</code>, the Spring Boot chat API, and the MCP search. Responses can combine document passages and compare the draft prices of named courses. The browser supplies the last answered question for short follow-ups. Prior questions are used for context and are never quoted as document content.</p>
+    <p>Chrome verified multi-page citations, a payment follow-up, a two-course price comparison, keyboard controls, and retry after an error. The production build, 13 Node tests, and both Java integration tests passed. Hosted model behavior was not tested. Local follow-up handling covers recognized document topics and may require a more explicit question for other cases.</p>
+  </article>
+  <article>
+    <h2>Homepage language selector &mdash; 11 December 2026</h2>
+    <p>Reviewed the shared header and footer, <code>src/i18n.js</code>, <code>src/homeTranslations.js</code>, and the homepage catalog, carousel, registration, external data, and chat controls. Language changes preserve route hashes, the selected course, form input, and the values submitted to the backend.</p>
+    <p>Chrome verified English, French, and Japanese at 320, 768, and 1440 CSS pixels, keyboard selection, persistence after reload, and course and Sign In navigation. Registration validation, service errors, retry, and success were tested with mocked responses. The quality gate passed lint, 15 Node tests, two Java integration tests, and both builds.</p>
+    <p>No actionable review findings. The separate account and Help page content and PDF excerpts retain their source English. Screen-reader behavior was not tested.</p>
+  </article>
+</body>
+</html>

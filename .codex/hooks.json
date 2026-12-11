@@ -1,0 +1,28 @@
+{
+  "description": "Run the LMS code lifecycle checks on each Codex turn.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'), p=require('node:path'); let d=process.cwd(); while (!fs.existsSync(p.join(d,'.codex','hooks','quality-gate.mjs'))) { const parent=p.dirname(d); if (parent===d) throw Error('LMS quality hook not found'); d=parent; } import(require('node:url').pathToFileURL(p.join(d,'.codex','hooks','quality-gate.mjs')).href);\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'), p=require('node:path'); let d=process.cwd(); while (!fs.existsSync(p.join(d,'.codex','hooks','quality-gate.mjs'))) { const parent=p.dirname(d); if (parent===d) throw Error('LMS quality hook not found'); d=parent; } import(require('node:url').pathToFileURL(p.join(d,'.codex','hooks','quality-gate.mjs')).href);\"",
+            "timeout": 300,
+            "statusMessage": "Checking LMS lint, tests, and release builds"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "lms-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "chat:mcp": "node mcp-demo/pdf-server.mjs",
+    "test": "node --test",
+    "lint": "eslint --max-warnings=0 . && stylelint \"src/**/*.css\" --max-warnings=0",
+    "quality": "node .codex/hooks/quality-gate.mjs --manual"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "axios": "^1.22.0",
+    "i18next": "27.2.12",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "18.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "16.5.0",
+    "stylelint": "16.26.1",
+    "vite": "^6.0.0"
+  }
+}
